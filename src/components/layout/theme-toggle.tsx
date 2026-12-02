@@ -16,7 +16,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const opciones: Array<{ valor: ThemePreference; etiqueta: string }> = [
     { valor: "light", etiqueta: "Claro" },
     { valor: "dark", etiqueta: "Oscuro" },
-    { valor: "system", etiqueta: "Automatico" },
+    { valor: "system", etiqueta: "Automático" },
   ];
 
   return (

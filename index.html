@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -11,28 +11,13 @@
     <meta name="theme-color" content="#0f3b39" />
     <title>Nourish Clinic · Nutrición clínica</title>
 
-    <!--
-      Se resuelve el tema ANTES del primer pintado. Si se hiciera en React, el
-      navegador pintaria primero el tema claro y luego saltaria a oscuro: un
-      parpadeo blanco en cada carga y en cada recarga. Este script es
-      sincronico y bloqueante a proposito, y es la razon por la que la clase
-      inicial del <html> es "dark" (un valor por defecto que este script
-      corrige de inmediato).
-    -->
+    <!-- Aplica el tema del dispositivo antes del primer pintado. -->
     <script>
       (function () {
-        try {
-          var guardado = localStorage.getItem("nutriclinica-theme");
-          var oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var tema = guardado === "light" || guardado === "dark"
-            ? guardado
-            : (oscuro ? "dark" : "light");
-          var raiz = document.documentElement;
-          raiz.classList.toggle("dark", tema === "dark");
-          raiz.style.colorScheme = tema;
-        } catch (e) {
-          /* localStorage puede estar bloqueado: se usa el tema por defecto. */
-        }
+        var oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var raiz = document.documentElement;
+        raiz.classList.toggle("dark", oscuro);
+        raiz.style.colorScheme = oscuro ? "dark" : "light";
       })();
     </script>
   </head>

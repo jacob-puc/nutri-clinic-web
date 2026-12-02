@@ -167,10 +167,15 @@ export function ResumenPage() {
           />
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {permisos.verClinico && <ConsultasEnCurso />}
-          <PorCobrar />
-          {!soloMias && equipo.length > 0 && <EquipoHoy claveHoy={claveHoy} citas={citasHoy.data ?? []} />}
+          <div className={cn(
+            "md:space-y-6",
+            !soloMias && equipo.length > 0 && "max-md:grid max-md:grid-cols-2 max-md:gap-2.5",
+          )}>
+            <PorCobrar />
+            {!soloMias && equipo.length > 0 && <EquipoHoy claveHoy={claveHoy} citas={citasHoy.data ?? []} />}
+          </div>
           {permisos.verClinico && <Seguimiento />}
         </div>
       </div>
@@ -266,16 +271,26 @@ function ConsultasEnCurso() {
   );
 }
 
+const CLASE_SECCION_COMPACTA =
+  "max-md:min-w-0 max-md:[&>header]:gap-1 max-md:[&>header]:px-2.5 max-md:[&>header]:pt-3 max-md:[&>header>div]:flex-wrap max-md:[&>header>div]:gap-x-1 max-md:[&>header>div]:gap-y-0.5 max-md:[&>header_h2]:text-base max-md:[&>header_svg]:size-3.5";
+
 function PorCobrar() {
   const { pendientes, cargando } = usePorCobrar();
   return (
     <Seccion
       titulo="Por cobrar"
       icono={Wallet}
+      className={CLASE_SECCION_COMPACTA}
+      cuerpoClassName="max-md:px-2.5 max-md:py-2.5"
       meta={pendientes.length > 0 ? `${pendientes.length} ${pendientes.length === 1 ? "pendiente" : "pendientes"}` : undefined}
       acciones={
         pendientes.length > 0 ? (
-          <Button variant="ghost" size="sm" asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="max-md:mt-1 max-md:h-10 max-md:w-full max-md:justify-between max-md:gap-1 max-md:bg-primary-soft max-md:text-xs max-md:text-primary-soft-foreground max-md:has-[>svg]:px-2"
+            asChild
+          >
             <Link to="/cobros">
               Cobrar
               <ArrowRight className="size-4" />
@@ -287,14 +302,14 @@ function PorCobrar() {
       {cargando ? (
         <Skeleton className="h-16 w-full" />
       ) : pendientes.length === 0 ? (
-        <p className="text-muted-foreground text-sm">Todas las consultas cerradas están cobradas.</p>
+        <p className="text-muted-foreground text-sm max-md:text-xs">Todas las consultas cerradas están cobradas.</p>
       ) : (
         <ul className="divide-border/70 -my-1 divide-y">
           {pendientes.slice(0, 4).map((c) => (
-            <li key={c.id} className="flex items-center gap-3 py-2">
-              <AvatarPaciente nombre={c.pacienteNombre} id={c.pacienteId} className="size-7 text-[10px]" />
-              <span className="text-foreground min-w-0 flex-1 truncate text-sm">{c.pacienteNombre}</span>
-              <span className="text-muted-foreground shrink-0 text-xs">{formatearTiempoRelativo(c.fechaFin)}</span>
+            <li key={c.id} className="flex items-center gap-3 py-2 max-md:grid max-md:grid-cols-[auto_minmax(0,1fr)] max-md:gap-x-1.5 max-md:gap-y-0">
+              <AvatarPaciente nombre={c.pacienteNombre} id={c.pacienteId} className="size-7 text-[10px] max-md:row-span-2" />
+              <span className="text-foreground min-w-0 flex-1 truncate text-sm max-md:text-xs">{c.pacienteNombre}</span>
+              <span className="text-muted-foreground shrink-0 text-xs max-md:col-start-2">{formatearTiempoRelativo(c.fechaFin)}</span>
             </li>
           ))}
           {pendientes.length > 4 && (
@@ -319,7 +334,7 @@ function EquipoHoy({ claveHoy, citas }: { claveHoy: string; citas: Cita[] }) {
   }
 
   return (
-    <Seccion titulo="Equipo hoy" icono={Users}>
+    <Seccion titulo="Equipo hoy" icono={Users} className={CLASE_SECCION_COMPACTA} cuerpoClassName="max-md:px-2.5 max-md:py-2.5">
       <ul className="space-y-2.5">
         {equipo.map((persona) => {
           const reglas = reglasDe(persona.id, horarios.data, ausencias.data);
@@ -327,25 +342,25 @@ function EquipoHoy({ claveHoy, citas }: { claveHoy: string; citas: Cita[] }) {
           const horario = reglas.restringe ? textoBloques(bloquesDelDia(reglas.bloques, diaDeClave(claveHoy))) : "";
           const total = porPersona.get(persona.id) ?? 0;
           return (
-            <li key={persona.id} className={cn("flex items-center gap-3", fuera && "opacity-70")}>
+            <li key={persona.id} className={cn("flex items-center gap-3 max-md:grid max-md:grid-cols-[auto_minmax(0,1fr)] max-md:items-start max-md:gap-x-1.5 max-md:gap-y-1", fuera && "opacity-70")}>
               <AvatarPersona nombre={persona.nombreCompleto} id={persona.id} className="size-8 text-[11px]" />
               <span className="min-w-0 flex-1">
-                <span className="text-foreground block truncate text-sm font-medium">{persona.nombreCompleto}</span>
-                <span className="text-muted-foreground flex items-center gap-1 truncate text-xs">
+                <span className="text-foreground block truncate text-sm font-medium max-md:text-xs">{persona.nombreCompleto}</span>
+                <span className="text-muted-foreground flex items-center gap-1 truncate text-xs max-md:whitespace-normal max-md:wrap-anywhere">
                   {fuera ? (
                     <>
                       <CalendarOff className="size-3 shrink-0" aria-hidden />
                       {fuera}
                     </>
                   ) : horario ? (
-                    `Atiende ${horario}`
+                    <span><span className="max-md:hidden">Atiende </span>{horario}</span>
                   ) : (
                     "Sin horario configurado"
                   )}
                 </span>
               </span>
               {!fuera && (
-                <span className="bg-surface-subtle text-foreground shrink-0 rounded-md border px-2 py-0.5 text-xs font-semibold tabular-nums">
+                <span className="bg-surface-subtle text-foreground shrink-0 rounded-md border px-2 py-0.5 text-xs font-semibold tabular-nums max-md:col-start-2 max-md:justify-self-start max-md:px-1.5">
                   {total} {total === 1 ? "cita" : "citas"}
                 </span>
               )}

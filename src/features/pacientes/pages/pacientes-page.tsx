@@ -9,6 +9,7 @@ import { usePacientes } from "@/features/pacientes/hooks/use-pacientes";
 import { EstadoError } from "@/components/states/estado-error";
 import { EstadoVacio } from "@/components/states/estado-vacio";
 import { SkeletonTabla } from "@/components/states/skeleton-tabla";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TooltipSimple } from "@/components/ui/tooltip-simple";
@@ -157,11 +158,19 @@ export function PacientesPage() {
 
       <div className="mt-4">
         {isPending && (
-          <SkeletonTabla
-            anchos={["w-56", "w-40", "w-32", "w-16", "w-20", "w-12"]}
-            filas={6}
-            conAvatar
-          />
+          <>
+            <div className="grid gap-2 md:hidden" role="status" aria-label="Cargando pacientes">
+              {Array.from({ length: 6 }, (_, fila) => (
+                <Skeleton key={fila} className="h-24 rounded-xl" />
+              ))}
+            </div>
+            <SkeletonTabla
+              anchos={["w-56", "w-40", "w-32", "w-16", "w-20", "w-12"]}
+              filas={6}
+              conAvatar
+              className="hidden md:block"
+            />
+          </>
         )}
 
         {!isPending && isError && (
@@ -248,11 +257,11 @@ function EncabezadoPacientes({
 
 function TablaPacientes({ pacientes }: { pacientes: Paciente[] }) {
   return (
-    <div className="hoja overflow-hidden rounded-[1.25rem]">
-      <Table>
+    <div className="hoja rounded-[1.25rem] max-md:border-0 max-md:bg-transparent max-md:shadow-none md:overflow-hidden">
+      <Table role="table" className="max-md:block">
         <caption className="sr-only">Pacientes activos de la clínica</caption>
 
-        <TableHeader>
+        <TableHeader className="max-md:hidden">
           <TableRow className="bg-surface-subtle/70 hover:bg-surface-subtle/70">
             <TableHead className="text-muted-foreground px-4 py-3 text-xs font-medium md:px-6">
               Paciente
@@ -278,7 +287,7 @@ function TablaPacientes({ pacientes }: { pacientes: Paciente[] }) {
           </TableRow>
         </TableHeader>
 
-        <TableBody>
+        <TableBody role="rowgroup" className="max-md:grid max-md:gap-2">
           {pacientes.map((paciente) => (
             <FilaPaciente key={paciente.id} paciente={paciente} />
           ))}
@@ -290,30 +299,39 @@ function TablaPacientes({ pacientes }: { pacientes: Paciente[] }) {
 
 function FilaPaciente({ paciente }: { paciente: Paciente }) {
   return (
-    <TableRow className="hover:bg-accent">
-      {/* whitespace-normal en las dos primeras celdas: contienen texto con
-          truncate, que necesita poder comprimirse. El resto conserva el
-          nowrap por defecto de TableCell, que es lo que quieren fechas y
-          numeros. */}
-      <TableCell className="px-4 py-3 whitespace-normal md:px-6">
+    <TableRow
+      role="row"
+      className="hover:bg-accent max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-start max-md:rounded-xl max-md:border! max-md:bg-card"
+    >
+      <TableCell role="cell" className="px-4 py-3 whitespace-normal max-md:min-w-0 max-md:px-3 md:px-6">
         <Link
           to={`/pacientes/${paciente.id}`}
-          className="-mx-2 flex items-center gap-3 rounded-md px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-mx-2 flex items-center gap-3 rounded-md px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:items-start max-md:gap-2"
         >
-          <AvatarPaciente nombre={paciente.nombreCompleto} id={paciente.id} />
-          <div className="min-w-0">
+          <AvatarPaciente nombre={paciente.nombreCompleto} id={paciente.id} className="max-md:size-9 max-md:shrink-0" />
+          <div className="min-w-0 max-md:flex-1">
             <p className="text-foreground flex min-w-0 items-center gap-1.5 font-medium">
-              <span className="truncate">{paciente.nombreCompleto}</span>
-              {paciente.datosPorCompletar && <InsigniaPorCompletar />}
+              <span className="truncate max-md:whitespace-normal max-md:wrap-anywhere">{paciente.nombreCompleto}</span>
+              {paciente.datosPorCompletar && <span className="hidden md:contents"><InsigniaPorCompletar /></span>}
             </p>
-            {/* En movil las columnas ocultas se sustituyen por estas lineas. */}
             <p className="text-muted-foreground truncate text-xs lg:hidden">
-              {paciente.correoElectronico}
+              <span className="md:hidden">{paciente.correoElectronico || paciente.telefono}</span>
+              <span className="hidden md:inline">{paciente.correoElectronico}</span>
             </p>
             <p className="text-muted-foreground truncate text-xs lg:hidden">
               {formatearFechaCorta(paciente.fechaNacimiento)}
               {paciente.edad !== null && ` · ${paciente.edad} años`}
             </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-1 md:hidden">
+              <Badge variant="outline">{etiquetaSexo(paciente.sexo)}</Badge>
+              {paciente.datosPorCompletar && <InsigniaPorCompletar />}
+            </div>
+            {(paciente.tituloObjetivo || paciente.pesoObjetivo !== null) && (
+              <p className="text-muted-foreground mt-1 text-xs wrap-anywhere md:hidden">
+                Objetivo: {paciente.tituloObjetivo || `${paciente.pesoObjetivo} kg`}
+                {paciente.tituloObjetivo && paciente.pesoObjetivo !== null && ` · ${paciente.pesoObjetivo} kg`}
+              </p>
+            )}
           </div>
         </Link>
       </TableCell>
@@ -326,15 +344,13 @@ function FilaPaciente({ paciente }: { paciente: Paciente }) {
       <TableCell className="text-muted-foreground hidden px-4 py-3 md:table-cell">
         {formatearFechaCorta(paciente.fechaNacimiento)}
       </TableCell>
-      <TableCell className="text-muted-foreground hidden px-4 py-3 tabular-nums sm:table-cell">
+      <TableCell className="text-muted-foreground hidden px-4 py-3 tabular-nums md:table-cell">
         {paciente.edad !== null ? `${paciente.edad}` : "—"}
       </TableCell>
-      <TableCell className="px-4 py-3 md:px-6">
+      <TableCell className="hidden px-4 py-3 md:table-cell md:px-6">
         <Badge variant="outline">{etiquetaSexo(paciente.sexo)}</Badge>
       </TableCell>
-      {/* El menu de acciones es la unica accion disponible, asi que esta
-          columna NO se oculta en movil: es la que sobrevive al colapso. */}
-      <TableCell className="w-12 py-3 pr-3 pl-0 text-right md:pr-4">
+      <TableCell role="cell" className="w-12 py-3 pr-3 pl-0 text-right max-md:w-auto max-md:pt-2 max-md:pr-2 max-md:[&>button]:bg-surface-muted md:pr-4">
         <AccionesPaciente paciente={paciente} />
       </TableCell>
     </TableRow>
