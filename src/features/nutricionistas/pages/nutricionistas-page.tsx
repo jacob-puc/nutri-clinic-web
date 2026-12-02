@@ -87,16 +87,30 @@ export function NutricionistasPage() {
             )}
           </p>
         </div>
-        <Button onClick={() => setCreando(true)}>
+        <Button className="max-md:hidden" onClick={() => setCreando(true)}>
           <UserPlus className="size-4" />
           Agregar al equipo
         </Button>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:flex md:flex-row-reverse md:justify-between">
+        <div className="relative min-w-0 md:w-72">
+          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" aria-hidden />
+          <Input
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            placeholder="Buscar por nombre o correo..."
+            className="bg-card h-10 pl-9 max-md:h-11"
+            aria-label="Buscar en el equipo"
+          />
+        </div>
+        <Button className="h-11 md:hidden" onClick={() => setCreando(true)}>
+          <UserPlus className="size-4" />
+          Agregar
+        </Button>
         <Segmentado
           aria-label="Mostrar"
-          className="sm:w-72"
+          className="col-span-2 md:w-72"
           value={vista}
           onChange={setVista}
           opciones={[
@@ -104,16 +118,6 @@ export function NutricionistasPage() {
             { valor: "inactivos", etiqueta: `Inactivos${consulta.isSuccess ? ` · ${inactivos.length}` : ""}` },
           ]}
         />
-        <div className="relative sm:w-72">
-          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-          <Input
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar por nombre o correo..."
-            className="bg-card h-10 pl-9"
-            aria-label="Buscar en el equipo"
-          />
-        </div>
       </div>
 
       <div className="mt-5">

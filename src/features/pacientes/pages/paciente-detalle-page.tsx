@@ -220,7 +220,10 @@ export function PacienteDetallePage() {
       )}
 
       <Tabs value={pestana} onValueChange={cambiarPestana} className="mt-6">
-        <TabsList className="w-full justify-start">
+        <TabsList
+          aria-label="Expediente clínico"
+          className="w-full justify-start max-md:grid max-md:grid-cols-6 max-md:[&>button]:col-span-2 max-md:[&>button]:min-h-11 max-md:[&>button]:min-w-0 max-md:[&>button]:gap-1 max-md:[&>button]:px-1 max-md:[&>button]:text-xs max-md:[&>button:nth-child(-n+2)]:col-span-3"
+        >
           <TabsTrigger value="resumen">Resumen</TabsTrigger>
           <TabsTrigger value="consultas">
             Consultas
@@ -333,7 +336,7 @@ function EncabezadoFicha({
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-2 pb-2">
+        <div className="flex flex-wrap gap-2 pb-2 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:[&_button]:h-11">
           <BotonDocumento
             etiqueta="Historial"
             variant="outline"
@@ -477,7 +480,7 @@ function Constante({
 
 function Contador({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-primary/12 text-primary ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+    <span className="bg-primary/12 text-primary ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums max-md:ml-0 max-md:px-1">
       {children}
     </span>
   );
@@ -1180,14 +1183,14 @@ function TabFotos({ fotos, pacienteId }: { fotos: FotoSeguimiento[]; pacienteId:
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-4 flex-wrap">
-        <div className="flex items-center gap-2">
-          <label className="text-sm font-medium">Tipo</label>
+      <div className="flex items-center gap-4 flex-wrap max-md:flex-col max-md:items-stretch max-md:gap-2">
+        <div className="flex items-center gap-2 max-md:justify-between">
+          <label htmlFor="tipo-comparacion-fotos" className="text-sm font-medium">Tipo</label>
           <Select
             value={tipoSeleccionado}
             onValueChange={(value) => setTipoSeleccionado(value as TipoFoto)}
           >
-            <SelectTrigger size="sm" className="w-40">
+            <SelectTrigger id="tipo-comparacion-fotos" size="sm" className="w-40 max-md:w-auto max-md:flex-1 max-md:data-[size=sm]:h-11">
               <SelectValue placeholder="Selecciona tipo" />
             </SelectTrigger>
             <SelectContent>
@@ -1197,12 +1200,12 @@ function TabFotos({ fotos, pacienteId }: { fotos: FotoSeguimiento[]; pacienteId:
             </SelectContent>
           </Select>
         </div>
-        <Button variant="ghost" size="sm" onClick={() => setModoComparacion(false)}>
+        <Button variant="ghost" size="sm" className="max-md:h-11" onClick={() => setModoComparacion(false)}>
           Salir de comparación
         </Button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 max-md:gap-2 sm:grid-cols-2">
         <div>
           <label className="text-sm font-medium mb-1 block">Foto A</label>
           <Select

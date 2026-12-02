@@ -112,9 +112,9 @@ export function TabPlatos() {
       />
 
       {consulta.isPending && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[1760px]:grid-cols-5">
+        <div className="grid gap-4 max-md:gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[1760px]:grid-cols-5">
           {Array.from({ length: 8 }, (_, i) => (
-            <Skeleton key={i} className="h-72 rounded-xl" />
+            <Skeleton key={i} className="h-72 rounded-xl max-md:h-56" />
           ))}
         </div>
       )}
@@ -145,7 +145,7 @@ export function TabPlatos() {
       )}
 
       {platos.length > 0 && (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[1760px]:grid-cols-5">
+        <ul className="grid gap-4 max-md:gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[1760px]:grid-cols-5">
           {platos.map((plato) => (
             <li key={plato.id} className="anim-entrada tarjeta-viva">
               <TarjetaPlato
@@ -254,7 +254,7 @@ function TarjetaPlato({
         type="button"
         onClick={plato.isActive ? onEditar : undefined}
         disabled={!plato.isActive}
-        className="focus-visible:ring-ring flex flex-1 flex-col gap-3 p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset"
+        className="focus-visible:ring-ring flex flex-1 flex-col gap-3 p-4 text-left max-md:gap-2 max-md:p-3 outline-none focus-visible:ring-2 focus-visible:ring-inset"
       >
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -316,7 +316,7 @@ function PortadaPlato({ plato, imagenes }: { plato: Plato; imagenes: Map<string,
     const dominante = energia.reduce((max, m) => (m.kcal > max.kcal ? m : max), energia[0]!);
     return (
       <div
-        className="relative flex aspect-[16/10] flex-col justify-end overflow-hidden p-3"
+        className="relative flex aspect-[16/10] max-md:aspect-video max-md:max-h-40 flex-col justify-end overflow-hidden p-3"
         style={{
           backgroundImage: `radial-gradient(120% 90% at 100% 0%, color-mix(in oklch, ${dominante.color} 28%, transparent), transparent 70%), linear-gradient(160deg, color-mix(in oklch, ${dominante.color} 10%, var(--color-card)), var(--color-card))`,
         }}
@@ -347,7 +347,7 @@ function PortadaPlato({ plato, imagenes }: { plato: Plato; imagenes: Map<string,
           : "grid-cols-2 grid-rows-2";
 
   return (
-    <div className={cn("bg-muted grid aspect-[16/10] gap-0.5", disposicion)}>
+    <div className={cn("bg-muted grid aspect-[16/10] max-md:aspect-video max-md:max-h-40 gap-0.5", disposicion)}>
       {fotos.map((url, i) => (
         <img
           key={`${url}-${i}`}

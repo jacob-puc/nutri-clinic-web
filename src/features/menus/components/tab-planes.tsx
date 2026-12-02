@@ -131,7 +131,7 @@ export function TabPlanes() {
   const buscando = termino !== "";
 
   const tarjetas = (lista: MenuAsignado[]) => (
-    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
+    <ul className="grid gap-4 max-md:gap-3 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
       {lista.map((plan) => (
         <li key={plan.id} className="anim-entrada tarjeta-viva">
           <TarjetaPlan
@@ -148,7 +148,7 @@ export function TabPlanes() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 max-md:gap-3 xl:grid-cols-4">
         <TarjetaEstadistica
           destacada
           icono={ClipboardCheck}
@@ -194,9 +194,9 @@ export function TabPlanes() {
       />
 
       {consulta.isPending && (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
+        <div className="grid gap-4 max-md:gap-3 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} className="h-80 rounded-xl" />
+            <Skeleton key={i} className="h-80 rounded-xl max-md:h-56" />
           ))}
         </div>
       )}
@@ -332,12 +332,12 @@ function TarjetaPlan({
         !plan.isActive && "opacity-60",
       )}
     >
-      <header className="flex items-start gap-3 px-5 pt-5">
-        <AvatarPaciente nombre={plan.pacienteNombre} id={plan.pacienteId} />
+      <header className="flex items-start gap-3 px-5 pt-5 max-md:items-center max-md:gap-2 max-md:px-3 max-md:pt-3">
+        <AvatarPaciente nombre={plan.pacienteNombre} id={plan.pacienteId} className="max-md:size-8" />
         <div className="min-w-0 flex-1">
           <Link
             to={`/pacientes/${plan.pacienteId}`}
-            className="text-foreground focus-visible:ring-ring block truncate rounded-sm font-semibold outline-none hover:underline focus-visible:ring-2"
+            className="text-foreground focus-visible:ring-ring block truncate rounded-sm font-semibold outline-none hover:underline focus-visible:ring-2 max-md:text-sm"
           >
             {plan.pacienteNombre}
           </Link>
@@ -376,7 +376,7 @@ function TarjetaPlan({
         </DropdownMenu>
       </header>
 
-      <div className="space-y-4 px-5 pt-4 pb-4">
+      <div className="space-y-4 px-5 pt-4 pb-4 max-md:space-y-2 max-md:px-3 max-md:py-2.5">
         <div>
           <div className="flex items-center justify-between gap-3">
             <p className="text-muted-foreground text-xs tabular-nums">
@@ -398,7 +398,7 @@ function TarjetaPlan({
         <MedidorCalorias calorias={promedioDiario(plan.detalles)} objetivo={plan.objetivoCalorico} />
       </div>
 
-      <footer className="border-border-strong mt-auto flex items-center gap-2 border-t border-dashed px-5 py-3">
+      <footer className="border-border-strong mt-auto flex items-center gap-2 border-t border-dashed px-5 py-3 max-md:gap-1 max-md:px-3 max-md:py-1.5 max-md:[&>button]:px-2">
         <Button variant="outline" size="sm" onClick={onAbrir}>
           {editable ? <Pencil className="size-4" /> : <Eye className="size-4" />}
           {editable ? "Editar" : "Ver"}
@@ -457,7 +457,7 @@ function SemanaPlan({ plan, hoy }: { plan: MenuAsignado; hoy: DiaSemana | undefi
               role="img"
               aria-label={`${ETIQUETA_DIA[dia]}${esHoy ? " (hoy)" : ""}: ${n === 0 ? "sin platos" : `${n} plato${n === 1 ? "" : "s"}`}`}
               className={cn(
-                "mt-0.5 block h-6 rounded-[5px]",
+                "mt-0.5 block h-6 rounded-[5px] max-md:h-4",
                 n === 0 ? "bg-muted" : n <= 2 ? "bg-primary/35" : n <= 4 ? "bg-primary/60" : "bg-primary/85",
                 esHoy && "ring-primary ring-offset-card ring-2 ring-offset-1",
               )}

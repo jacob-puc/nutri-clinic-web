@@ -1,8 +1,7 @@
 import { Menu, Search } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { MenuUsuario } from "@/components/auth/menu-usuario";
-import { LogoConTexto } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useSidebar } from "@/components/layout/sidebar-context";
 import { Button } from "@/components/ui/button";
@@ -24,24 +23,17 @@ export function Topbar() {
       <Button
         variant="ghost"
         size="icon"
-        className="md:hidden"
+        className="max-md:shrink-0 md:hidden"
         onClick={() => setMobileOpen(true)}
         aria-label="Abrir menú"
       >
         <Menu className="size-5" />
       </Button>
 
-      <Link
-        to="/pacientes"
-        className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
-      >
-        <LogoConTexto />
-      </Link>
-
       {/* Buscador global: en esta iteracion navega al listado de pacientes,
           que es el unico modulo activo. Se habilita el atajo "/" para no
           obligar a soltar el teclado. */}
-      <div className="relative ml-auto w-full max-w-sm md:ml-0">
+      <div className="relative ml-auto w-full max-w-sm max-md:min-w-0 md:ml-0">
         <Search
           aria-hidden
           className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"

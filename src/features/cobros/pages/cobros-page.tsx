@@ -46,6 +46,7 @@ export function CobrosPage() {
         titulo="Cobros"
         ayuda="Las consultas se cobran al cerrarlas; aquí queda lo pendiente, los cortes y las facturas."
         opciones={VISTAS}
+        cuadriculaMovil
       />
 
       <div className="contenedor-pagina px-4 pt-3 pb-8 md:px-8 md:pb-10">

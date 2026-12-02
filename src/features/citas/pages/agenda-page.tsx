@@ -232,8 +232,8 @@ export function AgendaPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
         <h1 className="font-editorial text-foreground text-3xl font-normal tracking-tight md:text-4xl">Citas</h1>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="bg-surface-muted flex items-center gap-1 rounded-lg p-1 shadow-[inset_0_1px_2px_0_oklch(0.21_0.008_190/0.08)]" aria-label="Vista de citas">
+        <div className="flex flex-wrap items-center gap-2 max-md:grid max-md:w-full max-md:grid-cols-2">
+          <div className="bg-surface-muted flex items-center gap-1 rounded-lg p-1 max-md:col-span-2 max-md:[&>button]:h-9 max-md:[&>button]:flex-1 max-md:[&>button]:justify-center shadow-[inset_0_1px_2px_0_oklch(0.21_0.008_190/0.08)]" aria-label="Vista de citas">
             <button
               type="button"
               aria-pressed={vista === "hoy"}
@@ -264,7 +264,7 @@ export function AgendaPage() {
 
           {hayEquipo && (
             <Select value={nutricionistaId ?? TODOS} onValueChange={setPersona}>
-              <SelectTrigger className="w-[200px]" aria-label="Agenda de">
+              <SelectTrigger className="w-[200px] max-md:w-full max-md:min-w-0 max-md:px-2.5 max-md:text-xs" aria-label="Agenda de">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -282,7 +282,7 @@ export function AgendaPage() {
             value={estado}
             onValueChange={(valor) => setEstado(valor as FiltroEstado)}
           >
-            <SelectTrigger className="w-[176px]">
+            <SelectTrigger aria-label="Estado de cita" className={`w-[176px] max-md:w-full max-md:min-w-0 max-md:px-2.5 max-md:text-xs ${hayEquipo ? "" : "max-md:col-span-2"}`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -296,13 +296,13 @@ export function AgendaPage() {
           </Select>
 
           <TooltipSimple contenido="Copia la página donde los pacientes reservan solos">
-            <Button variant="outline" onClick={copiarEnlaceReserva}>
+            <Button variant="outline" className="max-md:h-11 max-md:px-2 max-md:text-xs max-md:whitespace-normal" onClick={copiarEnlaceReserva}>
               <Link2 className="size-4" />
               Enlace de reservación
             </Button>
           </TooltipSimple>
 
-          <Button onClick={() => setAltaAbierta(true)}>
+          <Button className="max-md:h-11 max-md:px-2 max-md:text-xs" onClick={() => setAltaAbierta(true)}>
             <CalendarPlus className="size-4" />
             Agendar cita
           </Button>
@@ -341,8 +341,8 @@ export function AgendaPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1 rounded-xl border border-border/80 bg-card p-1 shadow-sm">
+              <div className="flex flex-wrap items-center gap-2 max-md:grid max-md:w-full">
+                <div className="flex items-center gap-1 rounded-xl border border-border/80 bg-card p-1 shadow-sm max-md:justify-between">
                   <Button
                     variant="ghost"
                     size="icon-sm"
@@ -359,7 +359,7 @@ export function AgendaPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-9 px-3"
+                    className="h-9 px-3 max-md:flex-1"
                     onClick={() => {
                       const api = calendarioRef.current?.getApi();
                       if (!api) return;
@@ -384,7 +384,7 @@ export function AgendaPage() {
                   </Button>
                 </div>
 
-                <div className="flex items-center gap-0.5 rounded-xl border border-border/80 bg-card/75 p-1" aria-label="Vista del calendario">
+                <div className="flex items-center gap-0.5 rounded-xl border border-border/80 bg-card/75 p-1 max-md:[&>button]:h-9 max-md:[&>button]:flex-1" aria-label="Vista del calendario">
                   {([
                     ["dayGridMonth", "Mes"],
                     ["timeGridWeek", "Semana"],

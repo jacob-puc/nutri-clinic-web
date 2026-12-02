@@ -115,12 +115,12 @@ export function ResumenPage() {
             {soloMias ? "Así va tu día." : "Así va la clínica hoy."}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => setCreandoPaciente(true)}>
+        <div className="flex flex-wrap gap-2 max-md:grid max-md:w-full max-md:grid-cols-2">
+          <Button variant="outline" className="max-md:h-11 max-md:px-2 max-md:text-xs" onClick={() => setCreandoPaciente(true)}>
             <UserPlus className="size-4" />
             Nuevo paciente
           </Button>
-          <Button onClick={() => setAgendando(true)}>
+          <Button className="max-md:h-11 max-md:px-2 max-md:text-xs" onClick={() => setAgendando(true)}>
             <CalendarPlus className="size-4" />
             Agendar cita
           </Button>

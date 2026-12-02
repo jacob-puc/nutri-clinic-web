@@ -119,10 +119,10 @@ export function ReportesPage() {
         <p className="text-muted-foreground mt-1 text-sm">Ingresos de la clínica por periodo.</p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <FiltroPeriodo periodo={periodo} onChange={cambiar} />
+      <div className="flex flex-wrap items-center justify-end gap-3 max-md:grid max-md:grid-cols-2 max-md:gap-2">
+        <FiltroPeriodo periodo={periodo} onChange={cambiar} className="max-md:col-span-2 max-md:h-11 max-md:w-full" />
         <Select value={nutricionista} onValueChange={setNutricionista}>
-          <SelectTrigger className="w-full data-[size=default]:h-10 sm:w-56" aria-label="Nutricionista">
+          <SelectTrigger className="w-full data-[size=default]:h-10 sm:w-56 max-md:min-w-0 max-md:w-full max-md:px-2.5 max-md:text-xs max-md:data-[size=default]:h-11" aria-label="Nutricionista">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -136,7 +136,7 @@ export function ReportesPage() {
         </Select>
         <Button
           variant="outline"
-          className="h-10"
+          className="h-10 max-md:h-11 max-md:text-xs max-md:has-[>svg]:px-2"
           disabled={!datos}
           onClick={() =>
             abrirPdfConAviso(() =>
@@ -157,7 +157,7 @@ export function ReportesPage() {
         />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 max-md:[&>*]:min-w-0 max-md:[&>*]:px-3 max-md:[&>*>.tabular-nums]:text-lg max-md:[&>*>.tabular-nums]:wrap-anywhere xl:grid-cols-4">
             <TarjetaEstadistica
               destacada
               icono={TrendingUp}

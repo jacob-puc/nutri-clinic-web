@@ -115,10 +115,10 @@ export function TabAlimentos() {
             <caption className="sr-only">Catálogo de alimentos</caption>
             <TableHeader>
               <TableRow className="bg-surface-subtle/70 hover:bg-surface-subtle/70">
-                <TableHead className="text-muted-foreground px-4 py-3 text-xs font-medium md:px-6">Alimento</TableHead>
-                <TableHead className="text-muted-foreground px-4 py-3 text-xs font-medium">Energía / 100 g</TableHead>
-                <TableHead className="text-muted-foreground hidden px-4 py-3 text-xs font-medium sm:table-cell">Macros / 100 g</TableHead>
-                <TableHead className="w-12 py-3 pr-3 pl-0 md:pr-4">
+                <TableHead className="text-muted-foreground px-4 py-3 text-xs font-medium max-md:px-2.5 max-md:py-2 md:px-6">Alimento</TableHead>
+                <TableHead className="text-muted-foreground px-4 py-3 text-xs font-medium max-md:px-2.5 max-md:py-2">Energía / 100 g</TableHead>
+                <TableHead className="text-muted-foreground hidden px-4 py-3 text-xs font-medium max-md:px-2.5 max-md:py-2 sm:table-cell">Macros / 100 g</TableHead>
+                <TableHead className="w-12 py-3 pr-3 pl-0 max-md:py-1 max-md:pr-1.5 md:pr-4">
                   <span className="sr-only">Acciones</span>
                 </TableHead>
               </TableRow>
@@ -126,20 +126,20 @@ export function TabAlimentos() {
             <TableBody>
               {alimentos.map((alimento) => (
                 <TableRow key={alimento.id} className={cn("hover:bg-accent", !alimento.isActive && "opacity-60")}>
-                  <TableCell className="px-4 py-3 whitespace-normal md:px-6">
-                    <div className="flex items-center gap-3">
-                      <ImagenAlimento url={alimento.imagenUrl} nombre={alimento.nombre} />
+                  <TableCell className="px-4 py-3 whitespace-normal max-md:px-2.5 max-md:py-2 md:px-6">
+                    <div className="flex items-center gap-3 max-md:gap-2">
+                      <ImagenAlimento url={alimento.imagenUrl} nombre={alimento.nombre} className="size-10 max-md:size-8" />
                       <div className="min-w-0">
                         <p className="text-foreground font-medium">{alimento.nombre}</p>
                         {!alimento.isActive && <p className="text-destructive text-xs">Eliminado</p>}
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="px-4 py-3 font-semibold tabular-nums">{formatearKcal(alimento.calorias)}</TableCell>
+                  <TableCell className="px-4 py-3 font-semibold tabular-nums max-md:px-2.5 max-md:py-2 max-md:text-xs">{formatearKcal(alimento.calorias)}</TableCell>
                   <TableCell className="hidden px-4 py-3 sm:table-cell">
                     <LineaMacros macros={alimento} conBarra />
                   </TableCell>
-                  <TableCell className="w-12 py-3 pr-3 pl-0 text-right md:pr-4">
+                  <TableCell className="w-12 py-3 pr-3 pl-0 max-md:py-1 max-md:pr-1.5 text-right md:pr-4">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="text-muted-foreground" aria-label={`Acciones de ${alimento.nombre}`}>

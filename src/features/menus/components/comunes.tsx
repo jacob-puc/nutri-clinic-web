@@ -226,10 +226,11 @@ export function BarraHerramientas({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:[&>[data-slot=button]]:gap-1 max-md:[&>[data-slot=button]]:px-2 max-md:[&>[data-slot=button]]:text-xs">
         {children}
         <Segmentado
           variante="chips"
+          className="max-md:flex-nowrap max-md:gap-1 max-md:[&>button]:h-auto max-md:[&>button]:min-h-9 max-md:[&>button]:min-w-0 max-md:[&>button]:px-2 max-md:[&>button]:text-xs max-md:[&>button]:whitespace-normal"
           aria-label="Mostrar registros"
           value={vigencia}
           onChange={onVigencia}

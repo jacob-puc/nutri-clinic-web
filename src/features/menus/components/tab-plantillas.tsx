@@ -100,9 +100,9 @@ export function TabPlantillas() {
       />
 
       {consulta.isPending && (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
+        <div className="grid gap-4 max-md:gap-3 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} className="h-72 rounded-xl" />
+            <Skeleton key={i} className="h-72 rounded-xl max-md:h-52" />
           ))}
         </div>
       )}
@@ -133,7 +133,7 @@ export function TabPlantillas() {
       )}
 
       {plantillas.length > 0 && (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
+        <ul className="grid gap-4 max-md:gap-3 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
           {plantillas.map((plantilla) => (
             <li key={plantilla.id} className="anim-entrada tarjeta-viva">
               <TarjetaPlantilla
@@ -200,7 +200,7 @@ function TarjetaPlantilla({
         !plantilla.isActive && "opacity-60",
       )}
     >
-      <header className="flex items-start justify-between gap-3 px-5 pt-5">
+      <header className="flex items-start justify-between gap-3 px-5 pt-5 max-md:gap-2 max-md:px-3 max-md:pt-3">
         <button
           type="button"
           onClick={plantilla.isActive ? onEditar : undefined}
@@ -252,11 +252,11 @@ function TarjetaPlantilla({
         </DropdownMenu>
       </header>
 
-      <div className="px-5 pt-4 pb-4">
+      <div className="px-5 pt-4 pb-4 max-md:px-3 max-md:py-2.5">
         <MiniSemana plantilla={plantilla} />
       </div>
 
-      <footer className="border-border-strong mt-auto flex items-center justify-between gap-3 border-t border-dashed px-5 py-4">
+      <footer className="border-border-strong mt-auto flex items-center justify-between gap-3 border-t border-dashed px-5 py-4 max-md:gap-2 max-md:px-3 max-md:py-1.5">
         <CaloriasVsObjetivo calorias={promedioDiario(plantilla.detalles)} objetivo={plantilla.objetivoCalorico} />
         {plantilla.isActive && (
           <Button variant="outline" size="sm" onClick={onAsignar} disabled={vacia} className="shrink-0">
@@ -301,7 +301,7 @@ function MiniSemana({ plantilla }: { plantilla: PlantillaMenu }) {
                 key={dia}
                 aria-label={`${ETIQUETA_DIA[dia]}, ${ETIQUETA_TIEMPO[tiempo]}: ${n === 0 ? "vacío" : `${n} plato${n === 1 ? "" : "s"}`}`}
                 className={cn(
-                  "h-4 rounded-[4px]",
+                  "h-4 rounded-[4px] max-md:h-3",
                   n === 0 ? "bg-muted" : n === 1 ? "bg-primary/45" : "bg-primary/80",
                 )}
               />

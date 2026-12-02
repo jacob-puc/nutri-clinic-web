@@ -95,8 +95,8 @@ export function PacientesPage() {
       {/* Barra de filtros sobre el fondo, sin caja propia: una tarjeta aqui
           era una capa mas de "card dentro de pagina" sin informacion. */}
       <div className="mt-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 md:flex">
+            <div className="relative min-w-0 flex-1">
               <Search
                 aria-hidden
                 className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
@@ -107,7 +107,7 @@ export function PacientesPage() {
                 onChange={(evento) => cambiarBusqueda(evento.target.value)}
                 placeholder="Buscar por nombre..."
                 aria-label="Buscar paciente por nombre"
-                className="bg-card shadow-subtle h-10 pl-9 pr-9"
+                className="bg-card shadow-subtle h-10 pl-9 pr-9 max-md:h-11"
               />
               {busqueda && (
                 <Button
@@ -122,10 +122,15 @@ export function PacientesPage() {
               )}
             </div>
 
+            <Button className="h-11 md:hidden" onClick={() => setAltaAbierta(true)}>
+              <UserPlus className="size-4" />
+              Agregar
+            </Button>
+
             <Button
               variant="outline"
               onClick={cambiarOrden}
-              className="h-10 shrink-0"
+              className="h-10 shrink-0 max-md:col-span-2"
               aria-label={
                 ascendente ? "Ordenar de Z a A" : "Ordenar de A a Z"
               }
@@ -135,7 +140,7 @@ export function PacientesPage() {
               ) : (
                 <ArrowUpAZ className="size-4" />
               )}
-              <span className="hidden sm:inline">
+              <span>
                 {ascendente ? "A - Z" : "Z - A"}
               </span>
             </Button>
@@ -231,11 +236,10 @@ function EncabezadoPacientes({
         </span>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="hidden items-center gap-3 md:flex">
         <Button onClick={onNuevo}>
           <UserPlus className="size-4" />
-          <span className="hidden sm:inline">Nuevo paciente</span>
-          <span className="sm:hidden">Nuevo</span>
+          Nuevo paciente
         </Button>
       </div>
     </div>

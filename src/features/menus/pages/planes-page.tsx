@@ -49,6 +49,7 @@ export function PlanesPage() {
         titulo="Planes nutricionales"
         ayuda="Los alimentos forman platos, los platos arman plantillas semanales y cada plantilla se ajusta como el plan de un paciente."
         opciones={VISTAS}
+        cuadriculaMovil
       />
 
       <div className="contenedor-pagina px-4 pt-3 pb-8 md:px-8 md:pb-10">

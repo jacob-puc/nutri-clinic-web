@@ -2,6 +2,7 @@ import { Info, type LucideIcon } from "lucide-react";
 import { Tabs as TabsPrimitive } from "radix-ui";
 
 import { TooltipSimple } from "@/components/ui/tooltip-simple";
+import { cn } from "@/lib/utils";
 
 export interface OpcionSubnav {
   valor: string;
@@ -17,13 +18,14 @@ export interface OpcionSubnav {
  * `Tabs`, que sigue controlando la vista activa.
  *
  * En pantallas chicas el titulo se oculta (el menu ya dice donde estas) y las
- * opciones se deslizan de lado si no caben.
+ * opciones se muestran en una cuadricula o en una fila desplazable.
  */
 export function Subnav({
   titulo,
   subtitulo,
   ayuda,
   opciones,
+  cuadriculaMovil = false,
 }: {
   titulo: string;
   /** Dato breve bajo el titulo, como la fecha del dia. */
@@ -31,6 +33,7 @@ export function Subnav({
   /** Explicacion de la seccion: va en el tooltip del icono de informacion. */
   ayuda?: string;
   opciones: OpcionSubnav[];
+  cuadriculaMovil?: boolean;
 }) {
   return (
     <div className="bg-background/85 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-20 backdrop-blur-md">
@@ -55,14 +58,23 @@ export function Subnav({
           )}
         </div>
 
-        <div className="min-w-0 overflow-x-auto">
+        <div className={cn("min-w-0 overflow-x-auto", cuadriculaMovil && "max-md:overflow-visible")}>
           {/* mx-auto + w-max: centra sin recortar la primera opcion cuando desborda. */}
-          <TabsPrimitive.List aria-label={titulo} className="mx-auto flex w-max items-center gap-1.5 p-0.5">
+          <TabsPrimitive.List
+            aria-label={titulo}
+            className={cn(
+              "mx-auto flex w-max items-center gap-1.5 p-0.5",
+              cuadriculaMovil && "max-md:grid max-md:w-full max-md:grid-cols-2 max-md:items-stretch max-md:gap-2",
+            )}
+          >
             {opciones.map(({ valor, etiqueta, icono: Icono, insignia }) => (
               <TabsPrimitive.Trigger
                 key={valor}
                 value={valor}
-                className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 data-[state=active]:bg-muted data-[state=active]:text-foreground inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px]"
+                className={cn(
+                  "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 data-[state=active]:bg-muted data-[state=active]:text-foreground inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px]",
+                  cuadriculaMovil && "max-md:h-auto max-md:min-h-11 max-md:justify-center max-md:gap-1.5 max-md:px-2 max-md:py-1.5 max-md:text-center max-md:text-xs max-md:whitespace-normal max-md:[&:last-child:nth-child(odd)]:col-span-2",
+                )}
               >
                 <Icono className="size-4 shrink-0" aria-hidden />
                 {etiqueta}

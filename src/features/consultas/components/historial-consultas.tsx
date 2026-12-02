@@ -77,20 +77,20 @@ export function HistorialConsultas() {
       meta={terminadas.length === 1 ? "1 consulta" : `${terminadas.length} consultas`}
     >
       <div className="mb-4">
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_10rem_12rem_15rem_auto]">
-          <div className="relative">
+        <div className="grid grid-cols-2 gap-2 xl:grid-cols-[minmax(0,1fr)_10rem_12rem_15rem_auto]">
+          <div className="relative max-md:col-span-2">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" aria-hidden />
             <Input
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar paciente"
               aria-label="Buscar paciente"
-              className="h-10 pl-9"
+              className="h-10 pl-9 max-md:h-11"
             />
           </div>
 
           <Select value={tipo} onValueChange={(valor) => setTipo(valor as TipoConsulta | typeof TODOS)}>
-            <SelectTrigger className="w-full data-[size=default]:h-10" aria-label="Tipo de consulta">
+            <SelectTrigger className="w-full data-[size=default]:h-10 max-md:min-w-0 max-md:px-2.5 max-md:text-xs max-md:data-[size=default]:h-11" aria-label="Tipo de consulta">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -117,9 +117,9 @@ export function HistorialConsultas() {
             </SelectContent>
           </Select>
 
-          <FiltroPeriodo periodo={periodo} onChange={cambiar} className="sm:w-full" />
+          <FiltroPeriodo periodo={periodo} onChange={cambiar} className="sm:w-full max-md:col-span-2 max-md:h-11" />
 
-          <Button type="button" variant="ghost" className="h-10" disabled={!conFiltros} onClick={limpiar}>
+          <Button type="button" variant="ghost" className="h-10 max-md:col-span-2 max-md:h-11" disabled={!conFiltros} onClick={limpiar}>
             <X className="size-4" />
             Limpiar
           </Button>
